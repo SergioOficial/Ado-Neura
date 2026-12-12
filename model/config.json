@@ -1,0 +1,9 @@
+{
+  "architecture": "GPT2LMHeadModel",
+  "n_layer": 2,
+  "n_head": 4,
+  "n_embd": 128,
+  "n_positions": 128,
+  "block_size": 128,
+  "seed": 23
+}
