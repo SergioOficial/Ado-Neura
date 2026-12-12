@@ -1,0 +1,6 @@
+torch>=2.2,<3
+transformers>=4.44,<5
+tokenizers>=0.19,<1
+fastapi>=0.110,<1
+uvicorn[standard]>=0.29,<1
+pytest>=8,<9
