@@ -1,10 +1,15 @@
-name: Compilar APK firmada
+name: Compilar y publicar Ado IA
+
 on:
   workflow_dispatch:
   push:
     paths:
       - 'android/**'
       - '.github/workflows/android.yml'
+
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,7 +31,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "$KEYSTORE_BASE64" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
-            echo "::error::Faltan secretos de firma. Ejecuta primero 'Generar clave permanente de firma' y configura los cuatro secretos del repositorio."
+            echo "::error::Faltan los cuatro secretos permanentes de firma."
             exit 1
           fi
           echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/iaporject-release.jks"
@@ -34,17 +39,32 @@ jobs:
           echo "ANDROID_KEYSTORE_PASSWORD=$STORE_PASSWORD" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+          echo "APP_VERSION_CODE=$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
       - name: Compilar APK release firmada
         working-directory: android
         run: gradle assembleRelease
-      - name: Verificar firma
+      - name: Verificar APK y firma
         run: |
+          set -euo pipefail
           APK=android/app/build/outputs/apk/release/app-release.apk
           test -s "$APK"
           jarsigner -verify -verbose -certs "$APK"
+          apkanalyzer manifest application-id "$APK" | grep -Fx 'com.sergiodev.iaporject'
       - uses: actions/upload-artifact@v4
         with:
-          name: IA-Porject-APK-release-signed
+          name: Ado-IA-APK-signed
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
+      - name: Publicar APK para descarga directa y actualizaciones
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Ado IA - última versión
+          target_commitish: ${{ github.sha }}
+          body: |
+            Actualización automática de Ado IA.
+            versionCode=${{ github.run_number }}
+          files: android/app/build/outputs/apk/release/app-release.apk
+          overwrite_files: true
+          make_latest: true
