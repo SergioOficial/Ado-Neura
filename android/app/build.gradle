@@ -7,6 +7,7 @@ def releaseStoreFile = System.getenv("ANDROID_KEYSTORE_PATH")
 def releaseStorePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
 def releaseKeyAlias = System.getenv("ANDROID_KEY_ALIAS")
 def releaseKeyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+def buildNumber = (System.getenv("APP_VERSION_CODE") ?: "1").toInteger()
 
 android {
     namespace 'com.sergiodev.iaporject'
@@ -15,8 +16,8 @@ android {
         applicationId 'com.sergiodev.iaporject'
         minSdk 23
         targetSdk 35
-        versionCode 1
-        versionName '0.1.0'
+        versionCode buildNumber
+        versionName "0.2.${buildNumber}"
     }
 
     signingConfigs {
