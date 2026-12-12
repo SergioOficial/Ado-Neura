@@ -1,5 +1,12 @@
 name: Entrenar modelo inicial
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/**'
+      - 'training/**'
+      - 'model/config.json'
+      - '.github/workflows/train.yml'
   workflow_dispatch:
     inputs:
       epochs:
