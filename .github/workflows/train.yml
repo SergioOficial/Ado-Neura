@@ -1,4 +1,5 @@
-name: Entrenar modelo inicial
+name: Entrenar modelo Ado-Neura
+
 on:
   push:
     branches: [main]
@@ -25,9 +26,20 @@ jobs:
       - name: Instalar dependencias de entrenamiento
         run: pip install -r requirements.txt
       - name: Entrenar desde pesos aleatorios
-        run: python training/train.py --epochs "${{ inputs.epochs }}"
+        env:
+          TRAIN_EPOCHS: ${{ inputs.epochs || '12' }}
+        run: python training/train.py --epochs "$TRAIN_EPOCHS"
       - name: Verificar que se generó el modelo
-        run: python -c "from pathlib import Path; p=Path('model/output'); assert (p/'config.json').exists(); assert (p/'training-info.json').exists(); print('Modelo generado correctamente')"
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("model/output")
+          required = ["config.json", "training-info.json", "model.safetensors"]
+          missing = [name for name in required if not (p / name).exists()]
+          if missing:
+              raise SystemExit(f"Faltan archivos del modelo: {missing}")
+          print("Modelo generado correctamente")
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: Ado-Neura-model-${{ github.run_number }}
