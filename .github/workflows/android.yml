@@ -55,7 +55,9 @@ jobs:
           APK=android/app/build/outputs/apk/release/app-release.apk
           test -s "$APK"
           jarsigner -verify -verbose -certs "$APK"
-          apkanalyzer manifest application-id "$APK" | grep -Fx 'com.sergiodev.iaporject'
+          AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          test -x "$AAPT"
+          "$AAPT" dump badging "$APK" | grep -F "package: name='com.sergiodev.iaporject'"
           mkdir -p dist
           cp "$APK" dist/Ado-IA.apk
           test -s dist/Ado-IA.apk
