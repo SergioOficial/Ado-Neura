@@ -48,6 +48,8 @@ jobs:
           echo "APP_VERSION_CODE=$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
       - name: Compilar APK release firmada
         working-directory: android
+        env:
+          ADO_NEURA_API_URL: ${{ vars.ADO_NEURA_API_URL }}
         run: gradle assembleRelease
       - name: Verificar APK y preparar nombre de publicación
         run: |
