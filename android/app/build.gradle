@@ -1,17 +1,12 @@
 plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
-    dependencies {
-        implementation 'androidx.core:core-ktx:1.15.0'
-    }
 }
-
 def releaseStoreFile = System.getenv("ANDROID_KEYSTORE_PATH")
 def releaseStorePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
 def releaseKeyAlias = System.getenv("ANDROID_KEY_ALIAS")
 def releaseKeyPassword = System.getenv("ANDROID_KEY_PASSWORD")
 def buildNumber = (System.getenv("APP_VERSION_CODE") ?: "1").toInteger()
-
 android {
     namespace 'com.sergiodev.iaporject'
     compileSdk 35
@@ -22,7 +17,6 @@ android {
         versionCode buildNumber
         versionName "0.2.${buildNumber}"
     }
-
     signingConfigs {
         release {
             if (releaseStoreFile && releaseStorePassword && releaseKeyAlias && releaseKeyPassword) {
@@ -33,11 +27,8 @@ android {
             }
         }
     }
-
     buildTypes {
-        debug {
-            // La APK de depuración usa la clave debug automática.
-        }
+        debug {}
         release {
             if (releaseStoreFile && releaseStorePassword && releaseKeyAlias && releaseKeyPassword) {
                 signingConfig signingConfigs.release
@@ -45,4 +36,7 @@ android {
             minifyEnabled false
         }
     }
+}
+dependencies {
+    implementation 'androidx.core:core-ktx:1.15.0'
 }
