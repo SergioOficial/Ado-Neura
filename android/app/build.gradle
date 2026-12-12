@@ -8,6 +8,9 @@ def releaseStorePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
 def releaseKeyAlias = System.getenv("ANDROID_KEY_ALIAS")
 def releaseKeyPassword = System.getenv("ANDROID_KEY_PASSWORD")
 def buildNumber = (System.getenv("APP_VERSION_CODE") ?: "1").toInteger()
+def apiBaseUrl = (System.getenv("ADO_NEURA_API_URL") ?: "").trim()
+    .replace("\\\\", "\\\\\\\\")
+    .replace('"', '\\\\"')
 
 android {
     namespace 'com.sergiodev.iaporject'
@@ -19,6 +22,11 @@ android {
         targetSdk 35
         versionCode buildNumber
         versionName "0.2.${buildNumber}"
+        buildConfigField "String", "API_BASE_URL", "\"\${apiBaseUrl}\""
+    }
+
+    buildFeatures {
+        buildConfig true
     }
 
     compileOptions {
