@@ -22,7 +22,7 @@ android {
         targetSdk 35
         versionCode buildNumber
         versionName "0.2.${buildNumber}"
-        buildConfigField "String", "API_BASE_URL", "\"\${apiBaseUrl}\""
+        buildConfigField "String", "API_BASE_URL", "\"${apiBaseUrl}\""
     }
 
     buildFeatures {
