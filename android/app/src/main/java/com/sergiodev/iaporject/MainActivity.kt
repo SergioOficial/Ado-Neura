@@ -24,7 +24,7 @@ import kotlin.concurrent.thread
 class MainActivity : Activity() {
     private lateinit var web: WebView
     private var downloadedApkId: Long = -1L
-    private val prefs by lazy { getSharedPreferences("ia_porject", MODE_PRIVATE) }
+    private val prefs by lazy { getSharedPreferences("ado_neura", MODE_PRIVATE) }
 
     private val downloadReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
@@ -63,7 +63,7 @@ class MainActivity : Activity() {
     private fun checkForUpdates() {
         thread {
             try {
-                val connection = URL("https://api.github.com/repos/SergioOficial/IA-Porject/releases/tags/latest")
+                val connection = URL("https://api.github.com/repos/SergioOficial/Ado-Neura/releases/tags/latest")
                     .openConnection() as HttpURLConnection
                 connection.connectTimeout = 10000
                 connection.readTimeout = 10000
@@ -88,7 +88,7 @@ class MainActivity : Activity() {
     }
 
     private fun downloadUpdate() {
-        val url = "https://github.com/SergioOficial/IA-Porject/releases/download/latest/app-release.apk"
+        val url = "https://github.com/SergioOficial/Ado-Neura/releases/download/latest/app-release.apk"
         val request = DownloadManager.Request(Uri.parse(url))
             .setTitle("Actualización de Ado IA")
             .setDescription("Descargando la nueva versión…")
