@@ -2,14 +2,17 @@ plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
 }
+
 def releaseStoreFile = System.getenv("ANDROID_KEYSTORE_PATH")
 def releaseStorePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
 def releaseKeyAlias = System.getenv("ANDROID_KEY_ALIAS")
 def releaseKeyPassword = System.getenv("ANDROID_KEY_PASSWORD")
 def buildNumber = (System.getenv("APP_VERSION_CODE") ?: "1").toInteger()
+
 android {
     namespace 'com.sergiodev.iaporject'
     compileSdk 35
+
     defaultConfig {
         applicationId 'com.sergiodev.iaporject'
         minSdk 23
@@ -17,6 +20,16 @@ android {
         versionCode buildNumber
         versionName "0.2.${buildNumber}"
     }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
     signingConfigs {
         release {
             if (releaseStoreFile && releaseStorePassword && releaseKeyAlias && releaseKeyPassword) {
@@ -27,6 +40,7 @@ android {
             }
         }
     }
+
     buildTypes {
         debug {}
         release {
@@ -37,6 +51,7 @@ android {
         }
     }
 }
+
 dependencies {
     implementation 'androidx.core:core-ktx:1.15.0'
 }
