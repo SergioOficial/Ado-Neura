@@ -1,4 +1,4 @@
-name: Compilar APK Android
+name: Compilar APK firmada
 on:
   workflow_dispatch:
   push:
@@ -17,12 +17,34 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Compilar APK debug
+      - name: Preparar clave de firma
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "::error::Faltan secretos de firma. Ejecuta primero 'Generar clave permanente de firma' y configura los cuatro secretos del repositorio."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/iaporject-release.jks"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/iaporject-release.jks" >> "$GITHUB_ENV"
+          echo "ANDROID_KEYSTORE_PASSWORD=$STORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+      - name: Compilar APK release firmada
         working-directory: android
-        run: gradle assembleDebug
+        run: gradle assembleRelease
+      - name: Verificar firma
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          test -s "$APK"
+          jarsigner -verify -verbose -certs "$APK"
       - uses: actions/upload-artifact@v4
         with:
-          name: IA-Porject-APK-debug
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: IA-Porject-APK-release-signed
+          path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
