@@ -14,9 +14,7 @@ import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import androidx.core.content.FileProvider
 import org.json.JSONObject
-import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 import kotlin.concurrent.thread
@@ -88,12 +86,12 @@ class MainActivity : Activity() {
     }
 
     private fun downloadUpdate() {
-        val url = "https://github.com/SergioOficial/Ado-Neura/releases/download/latest/app-release.apk"
+        val url = "https://github.com/SergioOficial/Ado-Neura/releases/download/latest/Ado-IA.apk"
         val request = DownloadManager.Request(Uri.parse(url))
             .setTitle("Actualización de Ado IA")
             .setDescription("Descargando la nueva versión…")
             .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-            .setDestinationInExternalFilesDir(this, Environment.DIRECTORY_DOWNLOADS, "ado-ia-update.apk")
+            .setDestinationInExternalFilesDir(this, Environment.DIRECTORY_DOWNLOADS, "Ado-IA.apk")
             .setMimeType("application/vnd.android.package-archive")
         downloadedApkId = (getSystemService(DOWNLOAD_SERVICE) as DownloadManager).enqueue(request)
     }
