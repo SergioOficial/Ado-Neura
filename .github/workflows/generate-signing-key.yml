@@ -1,0 +1,34 @@
+name: Generar clave permanente de firma
+on:
+  workflow_dispatch:
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generar keystore y archivo base64
+        env:
+          KEY_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -n "$KEY_PASS" ]; then
+            echo "Ya existe ANDROID_KEYSTORE_PASSWORD. No generar otra clave."
+            exit 1
+          fi
+          mkdir -p signing-output
+          PASS="$(openssl rand -base64 24 | tr -d '\n')"
+          ALIAS="iaproject"
+          keytool -genkeypair -v             -keystore signing-output/iaporject-release.jks             -storetype JKS             -storepass "$PASS"             -keypass "$PASS"             -alias "$ALIAS"             -keyalg RSA -keysize 3072 -validity 10000             -dname "CN=IA-Porject, OU=Android, O=SergioDev, L=Unknown, ST=Unknown, C=CU"
+          base64 -w 0 signing-output/iaporject-release.jks > signing-output/ANDROID_KEYSTORE_BASE64.txt
+          cat > signing-output/SECRETS.txt <<EOF
+          ANDROID_KEYSTORE_PASSWORD=$PASS
+          ANDROID_KEY_ALIAS=$ALIAS
+          ANDROID_KEY_PASSWORD=$PASS
+          EOF
+          echo "Keystore creado. Guarda estos archivos en un lugar seguro. No los publiques."
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IA-Porject-signing-key-KEEP-PRIVATE
+          path: signing-output/
+          if-no-files-found: error
+          retention-days: 30
