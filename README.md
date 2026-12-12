@@ -1,5 +1,9 @@
 # IA-Porject · Ado IA
 
+<p align="center">
+  <img src="android/app/src/main/icon/ado-icon-preview.webp" alt="Icono de Ado IA" width="120">
+</p>
+
 **Ado IA** es la aplicación Android del proyecto IA-Porject. Su objetivo es desarrollar una IA propia, entrenada y ampliada progresivamente.
 
 [![Descargar Ado IA](https://img.shields.io/badge/Descargar-APK%20directa-8b5cf6?style=for-the-badge&logo=android)](https://github.com/SergioOficial/IA-Porject/releases/download/latest/app-release.apk)
@@ -32,6 +36,6 @@ El modelo inicial se entrena desde pesos aleatorios con el corpus español de `d
 - `android/`: aplicación Android Ado IA.
 - `tests/`: pruebas automáticas.
 
-## Seguridad
+## Licencia
 
-No publiques contraseñas, claves privadas ni tokens. Las claves de firma se guardan únicamente en GitHub Actions Secrets.
+Este proyecto se distribuye bajo la licencia MIT. Consulta el archivo [LICENSE](LICENSE) para ver los términos completos.
