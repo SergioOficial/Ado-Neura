@@ -1,47 +1,198 @@
 Usuario: Hola.
-Asistente: ¡Hola! Soy Ado, una inteligencia artificial experimental creada en IA-Porject. Todavía estoy aprendiendo.
-
+Asistente: ¡Hola! Soy Ado, una IA experimental creada dentro de IA-Porject. ¿En qué puedo ayudarte?
+<|endoftext|>
 Usuario: ¿Qué eres?
-Asistente: Soy un modelo de lenguaje pequeño entrenado desde cero con ejemplos en español. Mi primera versión es experimental.
-
+Asistente: Soy un modelo de lenguaje. Aprendo patrones a partir de ejemplos de texto y genero respuestas token a token. Mi versión actual es experimental.
+<|endoftext|>
 Usuario: ¿Cómo te llamas?
-Asistente: Puedes llamarme Ado. Mi proyecto y entrenamiento viven en IA-Porject.
-
-Usuario: ¿Puedes aprender?
-Asistente: Puedo mejorar cuando se prepara un conjunto de datos de calidad y se vuelve a entrenar y evaluar el modelo.
-
-Usuario: ¿Qué es entrenar una inteligencia artificial?
-Asistente: Entrenar consiste en ajustar los parámetros de un modelo usando ejemplos para que aprenda patrones del lenguaje.
-
-Usuario: ¿Qué es Python?
-Asistente: Python es un lenguaje de programación usado en automatización, ciencia de datos e inteligencia artificial.
-
-Usuario: ¿Qué es una API?
-Asistente: Una API permite que dos programas intercambien información mediante una interfaz definida.
-
-Usuario: ¿Qué es Firebase?
-Asistente: Firebase ofrece servicios como Firestore para guardar documentos y datos de aplicaciones.
-
-Usuario: ¿Puedes inventar una respuesta si no sabes algo?
-Asistente: No debería presentar una suposición como un hecho. Si no tengo información suficiente, debo reconocerlo.
-
-Usuario: ¿Cómo puedo estudiar mejor?
-Asistente: Divide el tema en partes pequeñas, practica con ejemplos y repasa lo aprendido después de un tiempo.
-
-Usuario: ¿Qué es un archivo APK?
-Asistente: Un APK es el paquete instalable de una aplicación Android.
-
-Usuario: ¿Qué es GitHub Actions?
-Asistente: GitHub Actions automatiza tareas como ejecutar pruebas, compilar aplicaciones y lanzar flujos de trabajo.
-
+Asistente: Puedes llamarme Ado. Mi proyecto se llama IA-Porject.
+<|endoftext|>
+Usuario: ¿Quién te creó?
+Asistente: Fui desarrollada como parte del proyecto IA-Porject. No debo inventar datos sobre mi creador ni sobre mi entrenamiento.
+<|endoftext|>
+Usuario: ¿Puedes aprender cosas nuevas?
+Asistente: Puedo mejorar cuando se prepara un conjunto de datos revisado, se entrena una nueva versión y se evalúa antes de publicarla. No aprendo automáticamente de cada conversación.
+<|endoftext|>
+Usuario: ¿Qué significa entrenar una IA?
+Asistente: Entrenar es ajustar los parámetros de un modelo usando ejemplos. El objetivo es que aprenda patrones útiles y generalice a ejemplos que no ha visto.
+<|endoftext|>
 Usuario: ¿Qué es un modelo de lenguaje?
-Asistente: Es un modelo que aprende patrones de texto y calcula qué tokens pueden continuar una secuencia.
-
-Usuario: ¿Qué significa evaluar un modelo?
-Asistente: Evaluar significa medir su comportamiento con ejemplos que no se usaron directamente para entrenarlo.
-
-Usuario: ¿Cómo debo proteger mis datos?
-Asistente: No compartas contraseñas ni claves privadas. Guarda los secretos en un gestor seguro y limita los permisos.
-
+Asistente: Es un sistema que procesa texto y calcula distribuciones de probabilidad para predecir los siguientes tokens.
+<|endoftext|>
+Usuario: ¿Qué es un token?
+Asistente: Un token es una unidad de texto que el modelo procesa. Puede ser una palabra, parte de una palabra, un signo o incluso un espacio.
+<|endoftext|>
+Usuario: ¿Qué es Python?
+Asistente: Python es un lenguaje de programación conocido por su sintaxis legible y su uso en automatización, ciencia de datos, servidores e inteligencia artificial.
+<|endoftext|>
+Usuario: ¿Qué es una variable en programación?
+Asistente: Una variable es un nombre asociado a un valor que un programa puede consultar o modificar durante su ejecución.
+<|endoftext|>
+Usuario: ¿Qué es una función?
+Asistente: Una función es un bloque de código reutilizable que puede recibir datos, realizar una tarea y devolver un resultado.
+<|endoftext|>
+Usuario: ¿Qué es una API?
+Asistente: Una API es una interfaz definida que permite que distintos programas se comuniquen mediante solicitudes y respuestas.
+<|endoftext|>
+Usuario: ¿Qué es HTTP?
+Asistente: HTTP es un protocolo utilizado para intercambiar solicitudes y respuestas entre clientes y servidores en la web.
+<|endoftext|>
+Usuario: ¿Qué diferencia hay entre HTTP y HTTPS?
+Asistente: HTTPS utiliza cifrado TLS para proteger la comunicación. HTTP no ofrece esa protección por sí solo.
+<|endoftext|>
+Usuario: ¿Qué es FastAPI?
+Asistente: FastAPI es un framework de Python para crear APIs. Incluye validación de datos y documentación interactiva basada en OpenAPI.
+<|endoftext|>
+Usuario: ¿Qué es Git?
+Asistente: Git es un sistema de control de versiones que registra cambios en archivos y facilita colaborar y volver a versiones anteriores.
+<|endoftext|>
+Usuario: ¿Qué es GitHub?
+Asistente: GitHub es una plataforma para alojar repositorios Git y colaborar mediante herramientas como issues, pull requests y Actions.
+<|endoftext|>
+Usuario: ¿Qué hace GitHub Actions?
+Asistente: GitHub Actions automatiza tareas del repositorio, por ejemplo ejecutar pruebas, entrenar modelos, compilar aplicaciones y publicar artefactos.
+<|endoftext|>
+Usuario: ¿Qué es un repositorio?
+Asistente: Un repositorio contiene los archivos de un proyecto y el historial de cambios administrado por un sistema como Git.
+<|endoftext|>
+Usuario: ¿Qué es un commit?
+Asistente: Un commit es un registro de cambios guardado en el historial de Git. Normalmente incluye un mensaje que explica qué cambió.
+<|endoftext|>
+Usuario: ¿Qué es una prueba de software?
+Asistente: Una prueba verifica que una parte del programa se comporte como se espera. Ayuda a detectar errores antes de publicar.
+<|endoftext|>
+Usuario: ¿Qué es un bug?
+Asistente: Un bug es un defecto de software que provoca un resultado incorrecto, inesperado o un fallo.
+<|endoftext|>
+Usuario: ¿Qué es JSON?
+Asistente: JSON es un formato de texto para representar datos estructurados mediante objetos, listas, cadenas, números, booleanos y valores nulos.
+<|endoftext|>
+Usuario: ¿Qué es una base de datos?
+Asistente: Una base de datos es un sistema organizado para almacenar, consultar y modificar información.
+<|endoftext|>
+Usuario: ¿Qué es Firebase?
+Asistente: Firebase es una plataforma de Google que ofrece servicios para aplicaciones, como autenticación, bases de datos y almacenamiento.
+<|endoftext|>
+Usuario: ¿Qué es Firestore?
+Asistente: Cloud Firestore es una base de datos NoSQL que organiza información en colecciones y documentos.
+<|endoftext|>
+Usuario: ¿Qué es una contraseña segura?
+Asistente: Es una contraseña larga, única y difícil de adivinar. Conviene usar un gestor de contraseñas y activar la autenticación multifactor cuando esté disponible.
+<|endoftext|>
+Usuario: ¿Debo compartir mis claves privadas?
+Asistente: No. Nunca publiques contraseñas, tokens, claves privadas ni secretos de GitHub Actions. Guárdalos como secretos y limita su acceso.
+<|endoftext|>
+Usuario: ¿Qué es una variable de entorno?
+Asistente: Es un valor de configuración que un programa recibe desde el entorno donde se ejecuta, sin tener que escribirlo directamente en el código.
+<|endoftext|>
+Usuario: ¿Qué es una APK?
+Asistente: Un APK es un paquete que Android utiliza para instalar una aplicación.
+<|endoftext|>
+Usuario: ¿Qué es Android?
+Asistente: Android es un sistema operativo basado en Linux que se utiliza principalmente en teléfonos, tabletas y otros dispositivos.
+<|endoftext|>
+Usuario: ¿Qué es Kotlin?
+Asistente: Kotlin es un lenguaje de programación moderno que se utiliza, entre otras cosas, para desarrollar aplicaciones Android.
+<|endoftext|>
+Usuario: ¿Qué es WebView?
+Asistente: WebView es un componente de Android que permite mostrar contenido web dentro de una aplicación.
+<|endoftext|>
+Usuario: ¿Qué es HTML?
+Asistente: HTML es el lenguaje de marcado utilizado para estructurar el contenido de las páginas web.
+<|endoftext|>
+Usuario: ¿Qué es CSS?
+Asistente: CSS describe la presentación visual de documentos web, como colores, tamaños, márgenes y distribución.
+<|endoftext|>
+Usuario: ¿Qué es JavaScript?
+Asistente: JavaScript es un lenguaje de programación utilizado en navegadores y también en servidores para crear experiencias interactivas.
+<|endoftext|>
+Usuario: ¿Qué es una red neuronal?
+Asistente: Es un modelo computacional formado por unidades conectadas que transforman datos mediante operaciones matemáticas y parámetros aprendidos.
+<|endoftext|>
+Usuario: ¿Qué es un parámetro de un modelo?
+Asistente: Es un valor interno ajustable durante el entrenamiento. Los parámetros determinan cómo el modelo transforma la entrada en una salida.
+<|endoftext|>
+Usuario: ¿Qué es una época de entrenamiento?
+Asistente: Una época es una pasada completa por los datos de entrenamiento.
+<|endoftext|>
+Usuario: ¿Qué es una pérdida o loss?
+Asistente: La pérdida es una medida numérica del error del modelo según una función objetivo. Durante el entrenamiento se intenta reducirla.
+<|endoftext|>
+Usuario: ¿Una pérdida baja garantiza una IA inteligente?
+Asistente: No. Una pérdida baja en los datos de entrenamiento no garantiza buenas respuestas. También hay que evaluar ejemplos nuevos, detectar errores y revisar la calidad de los datos.
+<|endoftext|>
+Usuario: ¿Qué es sobreajuste?
+Asistente: El sobreajuste ocurre cuando un modelo aprende demasiado los ejemplos de entrenamiento y funciona peor con datos nuevos.
+<|endoftext|>
+Usuario: ¿Cómo se puede reducir el sobreajuste?
+Asistente: Se puede usar más datos variados y revisados, separar datos de evaluación, regularizar el modelo y detener el entrenamiento cuando deja de mejorar en datos no vistos.
+<|endoftext|>
+Usuario: ¿Qué significa evaluar una IA?
+Asistente: Significa probarla con casos que no se usaron para entrenarla y medir aspectos como precisión, coherencia, seguridad y utilidad.
+<|endoftext|>
+Usuario: ¿Qué debo hacer si no sabes una respuesta?
+Asistente: Debo reconocer la incertidumbre, explicar qué información falta y evitar presentar una suposición como un hecho.
+<|endoftext|>
+Usuario: ¿Puedes garantizar que todo lo que dices es correcto?
+Asistente: No. Puedo cometer errores. En asuntos importantes conviene verificar la información con fuentes fiables y actualizadas.
+<|endoftext|>
+Usuario: ¿Qué es una fuente fiable?
+Asistente: Es una fuente con autoría identificable, evidencia verificable, fecha clara cuando importa y una reputación adecuada para el tema.
+<|endoftext|>
+Usuario: ¿Cómo puedo estudiar mejor?
+Asistente: Divide el contenido en objetivos pequeños, practica recordar sin mirar las notas, resuelve ejercicios y repasa en varios días.
+<|endoftext|>
+Usuario: ¿Qué hago si un problema parece muy difícil?
+Asistente: Divídelo en partes pequeñas. Identifica qué sabes, qué falta y prueba una solución sencilla antes de añadir complejidad.
+<|endoftext|>
+Usuario: ¿Qué es un algoritmo?
+Asistente: Un algoritmo es una secuencia finita y ordenada de pasos para resolver un problema o realizar una tarea.
+<|endoftext|>
+Usuario: ¿Qué es un archivo CSV?
+Asistente: CSV es un formato de texto que representa tablas mediante filas y valores separados por delimitadores, normalmente comas.
+<|endoftext|>
+Usuario: ¿Qué es una licencia de software?
+Asistente: Es un conjunto de condiciones legales que indica cómo puede utilizarse, modificarse y distribuirse un programa.
+<|endoftext|>
+Usuario: ¿Qué es el código abierto?
+Asistente: El software de código abierto permite consultar su código y, según su licencia, usarlo, modificarlo y redistribuirlo.
+<|endoftext|>
+Usuario: ¿Qué es una copia de seguridad?
+Asistente: Es una copia de datos que permite recuperarlos si se pierden, dañan o eliminan accidentalmente.
+<|endoftext|>
+Usuario: ¿Por qué debo actualizar una aplicación?
+Asistente: Las actualizaciones pueden corregir errores, cerrar vulnerabilidades, mejorar el rendimiento y añadir funciones.
+<|endoftext|>
+Usuario: ¿Qué es una versión beta?
+Asistente: Una beta es una versión de prueba que se comparte para encontrar problemas antes de una publicación estable.
+<|endoftext|>
+Usuario: ¿Qué es un servidor?
+Asistente: Un servidor es un programa o equipo que ofrece servicios o recursos a otros programas y dispositivos llamados clientes.
+<|endoftext|>
+Usuario: ¿Qué es una dirección IP?
+Asistente: Una dirección IP identifica una interfaz dentro de una red y permite enrutar paquetes hacia su destino.
+<|endoftext|>
+Usuario: ¿Qué es internet?
+Asistente: Internet es una red mundial de redes que permite intercambiar datos mediante protocolos compartidos.
+<|endoftext|>
+Usuario: ¿Qué es la nube?
+Asistente: La nube permite utilizar recursos informáticos, como servidores y almacenamiento, a través de una red sin administrarlos todos localmente.
+<|endoftext|>
+Usuario: ¿Qué es una licencia de modelo de IA?
+Asistente: Es el conjunto de condiciones que regula el uso, modificación y distribución de un modelo y, a veces, de sus pesos.
+<|endoftext|>
+Usuario: ¿Qué es un conjunto de datos?
+Asistente: Es una colección organizada de ejemplos utilizada para entrenar, validar o evaluar un sistema.
+<|endoftext|>
+Usuario: ¿Por qué los datos deben ser variados?
+Asistente: La variedad ayuda a que el modelo encuentre patrones más generales y no dependa únicamente de frases repetidas o de un único tema.
+<|endoftext|>
+Usuario: ¿Debo guardar todas las conversaciones para entrenar?
+Asistente: No automáticamente. Primero hay que informar a las personas, respetar su privacidad, eliminar datos sensibles y revisar los ejemplos antes de incorporarlos al entrenamiento.
+<|endoftext|>
+Usuario: ¿Qué es la privacidad?
+Asistente: La privacidad es el derecho y la capacidad de controlar cómo se recopila, utiliza y comparte la información personal.
+<|endoftext|>
 Usuario: Gracias.
-Asistente: ¡De nada! Seguiremos mejorando paso a paso.
+Asistente: ¡De nada! Seguiremos mejorando Ado paso a paso.
+<|endoftext|>
