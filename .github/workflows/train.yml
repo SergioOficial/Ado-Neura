@@ -1,0 +1,29 @@
+name: Entrenar modelo inicial
+on:
+  workflow_dispatch:
+    inputs:
+      epochs:
+        description: 'Épocas de entrenamiento'
+        required: true
+        default: '12'
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Instalar dependencias de entrenamiento
+        run: pip install -r requirements.txt
+      - name: Entrenar desde pesos aleatorios
+        run: python training/train.py --epochs "${{ inputs.epochs }}"
+      - name: Verificar que se generó el modelo
+        run: python -c "from pathlib import Path; p=Path('model/output'); assert (p/'config.json').exists(); assert (p/'training-info.json').exists(); print('Modelo generado correctamente')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IA-Porject-model-${{ github.run_number }}
+          path: model/output/
+          if-no-files-found: error
+          retention-days: 30
