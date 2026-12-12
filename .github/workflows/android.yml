@@ -40,8 +40,8 @@ jobs:
             echo "::error::Faltan los cuatro secretos permanentes de firma."
             exit 1
           fi
-          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/iaporject-release.jks"
-          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/iaporject-release.jks" >> "$GITHUB_ENV"
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/ado-neura-release.jks"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/ado-neura-release.jks" >> "$GITHUB_ENV"
           echo "ANDROID_KEYSTORE_PASSWORD=$STORE_PASSWORD" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
@@ -58,7 +58,7 @@ jobs:
           apkanalyzer manifest application-id "$APK" | grep -Fx 'com.sergiodev.iaporject'
       - uses: actions/upload-artifact@v4
         with:
-          name: Ado-IA-APK-signed
+          name: Ado-Neura-APK-signed
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
