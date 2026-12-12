@@ -49,17 +49,21 @@ jobs:
       - name: Compilar APK release firmada
         working-directory: android
         run: gradle assembleRelease
-      - name: Verificar APK y firma
+      - name: Verificar APK y preparar nombre de publicación
         run: |
           set -euo pipefail
           APK=android/app/build/outputs/apk/release/app-release.apk
           test -s "$APK"
           jarsigner -verify -verbose -certs "$APK"
           apkanalyzer manifest application-id "$APK" | grep -Fx 'com.sergiodev.iaporject'
+          mkdir -p dist
+          cp "$APK" dist/Ado-IA.apk
+          test -s dist/Ado-IA.apk
+          jarsigner -verify dist/Ado-IA.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Ado-Neura-APK-signed
-          path: android/app/build/outputs/apk/release/app-release.apk
+          name: Ado-IA-APK-firmada
+          path: dist/Ado-IA.apk
           if-no-files-found: error
           retention-days: 30
       - name: Publicar APK para descarga directa y actualizaciones
@@ -71,6 +75,6 @@ jobs:
           body: |
             Actualización automática de Ado IA.
             versionCode=${{ github.run_number }}
-          files: android/app/build/outputs/apk/release/app-release.apk
+          files: dist/Ado-IA.apk
           overwrite_files: true
           make_latest: true
