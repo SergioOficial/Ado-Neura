@@ -22,6 +22,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Preparar icono de Ado IA
+        run: |
+          set -euo pipefail
+          mkdir -p android/app/src/main/res/drawable
+          base64 --decode android/app/src/main/icon/ado-icon.webp.base64 > android/app/src/main/res/drawable/ado_icon.webp
+          test -s android/app/src/main/res/drawable/ado_icon.webp
       - name: Preparar clave de firma
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
