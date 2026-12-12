@@ -30,7 +30,7 @@ jobs:
         run: python -c "from pathlib import Path; p=Path('model/output'); assert (p/'config.json').exists(); assert (p/'training-info.json').exists(); print('Modelo generado correctamente')"
       - uses: actions/upload-artifact@v4
         with:
-          name: IA-Porject-model-${{ github.run_number }}
+          name: Ado-Neura-model-${{ github.run_number }}
           path: model/output/
           if-no-files-found: error
           retention-days: 30
