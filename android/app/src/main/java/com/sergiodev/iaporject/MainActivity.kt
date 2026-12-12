@@ -22,7 +22,6 @@ import kotlin.concurrent.thread
 class MainActivity : Activity() {
     private lateinit var web: WebView
     private var downloadedApkId: Long = -1L
-    private val prefs by lazy { getSharedPreferences("ado_neura", MODE_PRIVATE) }
 
     private val downloadReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
@@ -49,10 +48,7 @@ class MainActivity : Activity() {
     }
 
     inner class AppBridge {
-        @JavascriptInterface fun getApiUrl(): String = prefs.getString("api_url", "") ?: ""
-        @JavascriptInterface fun setApiUrl(value: String) {
-            prefs.edit().putString("api_url", value.trim().trimEnd('/')).apply()
-        }
+        @JavascriptInterface fun getApiUrl(): String = BuildConfig.API_BASE_URL
         @JavascriptInterface fun installUpdate() {
             runOnUiThread { downloadUpdate() }
         }
